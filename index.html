@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accès aux espaces verts chez les 15 à 24 ans de Montréal</title>
+  <!-- Version fixe d’Leaflet pour faciliter la reproduction du projet. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=legende-droite">
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="carte.js?v=legende-droite"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      
+      <h1>Accès aux espaces verts chez les jeunes de Montréal</h1>
+      <p>Répartition et proportion de l'accessibilité aux espaces verts par quartier et en fonction de l'indice de défavorisation matérielle local chez les 15 à 24 ans. </p>
+    </div>
+    <button id="open-method" type="button">Méthode et sources</button>
+  </header>
+
+  <main class="workspace">
+    <!-- Panneau gauche. Les commandes sont conservées lors des changements de couche. -->
+    <aside class="panel filters" aria-label="Commandes cartographiques">
+      <details id="filter-panel" open>
+        <summary>Explorer la carte</summary>
+        <div class="panel-content">
+          <label for="indicator">Indicateur cartographié</label>
+          <select id="indicator"></select>
+          <p class="hint" id="indicator-note"></p>
+
+          <label for="district-search">Trouver un quartier</label>
+          <select id="district-search"><option value="">Tout Montréal</option></select>
+
+          <fieldset>
+            <legend>Couches</legend>
+            <label class="check"><input id="show-districts" type="checkbox" checked> Quartiers</label>
+            <label class="check"><input id="show-parks" type="checkbox" checked> Espaces verts</label>
+            <label class="check"><input id="show-grid" type="checkbox"> Grille d’accès à pied</label>
+            <label class="check"><input id="show-basemap" type="checkbox" checked> Fond de carte</label>
+          </fieldset>
+          <button id="reset" type="button">Réinitialiser la carte</button>
+          <p class="hint" id="status" role="status"></p>
+        </div>
+      </details>
+    </aside>
+
+    <section class="map-panel" aria-label="Carte et légende">
+      <div id="map" tabindex="0" aria-label="Carte de Montréal. Utilisez les flèches pour déplacer la carte, plus et moins pour zoomer.">
+        <div id="popup" class="popup" hidden>
+          <button id="close-popup" type="button" aria-label="Fermer la fenêtre">×</button>
+          <strong id="popup-title"></strong>
+          <p id="popup-body"></p>
+          <p class="hint" id="popup-note"></p>
+        </div>
+      </div>
+      <!-- Leaflet déplace ce bloc dans le coin choisi lors de son initialisation. -->
+      <div id="map-legend" class="legend" aria-label="Légende" hidden>
+        <strong>Légende</strong>
+        <ul id="legend-items"></ul>
+      </div>
+    </section>
+
+    <!-- Panneau droit. Les valeurs et le diagramme sont actualisés en JavaScript. -->
+    <aside class="panel stats" aria-label="Résultats">
+      <details id="stats-panel" open>
+        <summary>Portrait du territoire</summary>
+        <div class="panel-content">
+          <h2 id="profile-title">Montréal</h2>
+          <p class="hint" id="profile-subtitle"></p>
+          <div id="profile" aria-live="polite"><p>Chargement des résultats…</p></div>
+          <details id="ranking-panel">
+            <summary>Classement des quartiers</summary>
+            <p id="ranking-note" class="hint"></p>
+            <ol id="ranking"></ol>
+          </details>
+        </div>
+      </details>
+    </aside>
+  </main>
+
+  <dialog id="method" aria-labelledby="method-title">
+    <form method="dialog"><button type="submit" aria-label="Fermer la méthode">Fermer</button></form>
+    <h2 id="method-title">Méthode et sources</h2>
+    <p>Le seuil est de 400 m ou moins sur le réseau piéton jusqu’à une entrée d’un parc ou d’un espace vert d’au moins 1 hectare. La carte décrit l’accès potentiel depuis le lieu de résidence.</p>
+    <p>Les effectifs des 15–24 ans reposent sur le Recensement de 2021 de Statistique Canada. Le taux de Montréal correspond à la somme des jeunes estimés desservis divisée par le total des jeunes dans les quartiers fournis. Les quintiles 4 et 5 désignent les secteurs les plus défavorisés selon l’indice de défavorisation matérielle de l’INSPQ.</p>
+    <p>Les classes naturelles de Jenks regroupent les valeurs proches. Les bornes sont recalculées pour chaque indicateur à partir de tous les quartiers. La grille présente des classes d’accès et de présence d’immeubles. Dans le fichier fourni, certaines cellules avec immeubles portent la valeur 500 m sans statistique de distance associée. Elles sont affichées dans la classe hors seuil selon le codage fourni.</p>
+    <p>Sources cartographiques du projet&nbsp;: quartiers de référence en habitation et espaces verts de la Ville de Montréal, grille et statistiques dérivées par l’auteur du projet. Fond de carte&nbsp;: CARTO et OpenStreetMap.</p>
+  </dialog>
+</body>
+</html>

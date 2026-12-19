@@ -1,0 +1,140 @@
+/* 1. Thème général : modifier ces variables pour changer l’apparence de la page. */
+:root {
+  color-scheme: light;
+  --paper: #f1f4f1;
+  --panel: #fff;
+  --ink: #182b32;
+  --muted: #4d6067;
+  --accent: #175b62;
+  --border: #cbd7d5;
+  --radius: 14px;
+  --gap: 14px;
+  --left-width: 255px;
+  --right-width: 310px;
+  --map-min-height: 530px;
+  --chart-rest: #e4ecec;
+  font: 16px/1.45 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+h1, h2, p { margin: 0 0 .55rem; }
+h1 { font-size: clamp(1.65rem, 3vw, 2.6rem); line-height: 1.12; }
+h2 { font-size: 1.25rem; }
+.kicker { font-size: .85rem; font-weight: 700; color: var(--accent); }
+.hint { color: var(--muted); font-size: .85rem; }
+button, select { font: inherit; color: inherit; }
+button, select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .45rem .65rem;
+}
+button, summary, select, input { cursor: pointer; }
+button:hover { background: var(--paper); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* 2. Mise en page : en-tête, commandes, carte et résultats. */
+.page-header, .workspace { max-width: 1800px; margin-inline: auto; padding: var(--gap); }
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: var(--gap); }
+.page-header button { flex-shrink: 0; }
+.workspace {
+  display: grid;
+  grid-template-columns: var(--left-width) minmax(0, 1fr) var(--right-width);
+  grid-template-areas: "filters map stats";
+  gap: var(--gap);
+  align-items: start;
+}
+.filters { grid-area: filters; }
+.map-panel { grid-area: map; min-width: 0; }
+.stats { grid-area: stats; }
+.panel, .map-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.panel summary { padding: .8rem 1rem; font-weight: 700; }
+.panel-content { padding: 0 1rem 1rem; }
+.panel-content > label { display: block; font-weight: 600; margin-top: .65rem; }
+select { width: 100%; margin: .25rem 0 .5rem; }
+fieldset { margin: .65rem 0; border: 1px solid var(--border); border-radius: 8px; }
+fieldset .check { display: block; margin: .3rem 0; }
+#status { margin-top: .65rem; }
+
+/* 3. Carte. Les couleurs des entités sont définies dans carte.js. */
+#map {
+  height: clamp(var(--map-min-height), 68vh, 850px);
+  background: #ecf2f4;
+  border-radius: var(--radius) var(--radius) 0 0;
+  position: relative;
+}
+#map .leaflet-control-scale { margin-bottom: .7rem; }
+/* Contient les panneaux Leaflet à l’intérieur de la carte. */
+#map { isolation: isolate; }
+#map .leaflet-popup-content { margin: 0; }
+/* Contrôle Leaflet. Le coin se règle dans CONFIG.legendPosition. */
+.legend.leaflet-control {
+  max-width: min(250px, calc(100vw - 64px));
+  padding: .65rem .85rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #182b3226;
+}
+.legend ul {
+  list-style: none;
+  margin: .4rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.legend li { display: flex; align-items: center; gap: .35rem; font-size: .83rem; }
+.swatch { width: 1rem; height: 1rem; border: 1px solid #ffffff; }
+.popup {
+  position: relative;
+  width: min(270px, 68vw);
+  padding: .75rem 2rem .65rem .75rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #182b3233;
+}
+.popup button { position: absolute; top: .25rem; right: .25rem; padding: 0 .4rem; }
+.popup p { margin: .3rem 0 0; font-size: .85rem; }
+
+/* 4. Résultats, classement et fenêtre de méthode. */
+.chart {
+  width: 110px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: .75rem auto;
+  background: conic-gradient(var(--accent) var(--share), var(--chart-rest) 0);
+}
+.big-number { font-size: 2rem; font-weight: 750; color: var(--accent); }
+#ranking-panel { margin-top: 1rem; border-top: 1px solid var(--border); }
+#ranking-panel summary { padding-inline: 0; }
+#ranking { padding-left: 1.5rem; max-height: 340px; overflow: auto; }
+#ranking button {
+  width: 100%;
+  text-align: left;
+  margin-bottom: .25rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem;
+}
+dialog { width: min(590px, calc(100% - 2rem)); border: 1px solid var(--border); border-radius: var(--radius); color: var(--ink); }
+dialog form { text-align: right; }
+dialog::backdrop { background: #182b3270; }
+
+/* 5. Petits écrans : la carte passe avant les commandes et les résultats. */
+@media (max-width: 1000px) {
+  .workspace { grid-template-columns: 1fr 1fr; grid-template-areas: "map map" "filters stats"; }
+  #map { height: clamp(360px, 55vh, 650px); }
+}
+@media (max-width: 620px) {
+  .page-header { align-items: start; flex-direction: column; }
+  .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "filters" "stats"; }
+}
